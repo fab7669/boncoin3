@@ -1,0 +1,30 @@
+# Permettre l'accès aux images
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    Require all granted
+</FilesMatch>
+
+# Interdire l'accès aux autres fichiers
+<FilesMatch "^(?!.*\.(jpg|jpeg|png|gif|webp)$).*">
+    Require all denied
+</FilesMatch>
+
+# Empêcher l'exécution de scripts PHP
+<Files "*.php">
+    Require all denied
+</Files>
+
+# Headers pour les images
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+        Header set Cache-Control "public, max-age=31536000"
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+</IfModule>
+
+# Types MIME
+<IfModule mod_mime.c>
+    AddType image/jpeg .jpg .jpeg
+    AddType image/png .png
+    AddType image/gif .gif
+    AddType image/webp .webp
+</IfModule>
